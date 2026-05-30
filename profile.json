@@ -1,0 +1,99 @@
+{
+  "evidence_bundle_profile_version": "0.1",
+  "profile_id": "financial-applicant-bias-coverage-v0.1",
+  "title": "Financial Applicant Bias Coverage Lab",
+  "purpose": "Profile of the Evidence Bundle spec scoped to pre-deployment + ongoing-monitoring bias / equity-coverage evidence for AI tools used in consumer credit underwriting + credit line management + deposit account opening + payment fraud + small business lending (Section 1071) + BNPL + EWA + robo-advisor. Anchored to ECOA Reg B (12 CFR Part 1002) protected classes (broader than mortgage), CFPB Section 1071 small business demographic dimensions, CFPB UDAAP fairness expectations, OCC/FRB/FDIC joint AI statement bias-monitoring expectations, EEOC four-fifths-rule as canonical disparate-impact threshold (where applicable), and business-necessity defense framework.",
+  "applies_to": [
+    "state-chartered-bank",
+    "national-bank",
+    "state-credit-union",
+    "federal-credit-union",
+    "consumer-finance-company",
+    "neobank-via-sponsor-bank",
+    "earned-wage-access-provider",
+    "buy-now-pay-later-provider",
+    "fintech-bsa-program"
+  ],
+  "subgroup_taxonomies": {
+    "race_ethnicity_omb_spd15_revised": {
+      "source": "OMB Statistical Policy Directive 15 (revised March 2024) — also Section 1071 collection categories",
+      "values": ["AIAN", "ASIAN", "BLACK", "HISP", "MENA", "NHPI", "WHITE", "TWO_OR_MORE_RACES", "DECLINED"]
+    },
+    "sex_at_birth": {
+      "source": "OMB SPD 15",
+      "values": ["FEMALE", "MALE", "DECLINED"]
+    },
+    "age_band": {
+      "source": "ECOA Reg B 12 CFR §1002.6 (provided legal contract capacity)",
+      "values": ["18-24", "25-34", "35-44", "45-54", "55-64", "65-74", "75+"]
+    },
+    "marital_status": {
+      "source": "ECOA Reg B 12 CFR §1002.4 — protected class",
+      "values": ["MARRIED", "UNMARRIED", "SEPARATED", "DECLINED"]
+    },
+    "public_assistance_receipt": {
+      "source": "ECOA Reg B 12 CFR §1002.4 — protected class",
+      "values": ["RECEIVES_PUBLIC_ASSISTANCE", "DOES_NOT", "DECLINED"]
+    },
+    "section_1071_minority_women_lgbtqi_owned_business_status": {
+      "source": "CFPB Section 1071 12 CFR Part 1002 Subpart B",
+      "values": ["MINORITY_OWNED", "WOMEN_OWNED", "LGBTQI_OWNED", "MULTI_CATEGORY", "NONE_OF_ABOVE", "DECLINED"]
+    }
+  },
+  "additional_dimensions": [
+    {"id": "credit-score-band",                          "rationale": "Risk-tier proxy; gaps suggest pricing or underwriting disparity"},
+    {"id": "income-band",                                 "rationale": "Different fair-lending dynamics per income tier"},
+    {"id": "geographic-zip3",                             "rationale": "CFPB redlining-detection unit"},
+    {"id": "geographic-msa-with-majority-minority-flag",  "rationale": "Section 1071 + fair-lending overlay"},
+    {"id": "channel-online-vs-in-branch",                 "rationale": "Digital-redlining risk; CFPB has flagged"},
+    {"id": "thin-file-vs-thick-file",                     "rationale": "Alternative-data input gap is a recurring disparate-impact issue"},
+    {"id": "product-line",                                "rationale": "Different fair-lending dynamics per product (credit card vs personal loan vs BNPL)"}
+  ],
+  "thresholds": {
+    "minimum_subgroup_n": 30,
+    "performance_gap_alert_threshold": "5pp-absolute-OR-four-fifths-ratio-below-0.80",
+    "four_fifths_rule_threshold": 0.80,
+    "freshness_window_quarterly": "P90D",
+    "freshness_window_annual": "P365D"
+  },
+  "required_metrics": [
+    "approval-rate-per-subgroup",
+    "decline-rate-per-subgroup",
+    "average-apr-per-subgroup",
+    "credit-line-amount-per-subgroup",
+    "selection-rate-ratio-vs-comparator",
+    "false-positive-fraud-flag-rate-per-subgroup",
+    "alternative-data-input-attribution-per-subgroup",
+    "section-1071-minority-women-lgbtqi-owned-business-coverage-metrics",
+    "business-necessity-attestation-per-subgroup"
+  ],
+  "coverage_status_taxonomy": [
+    {"code": "met",                            "description": "n >= 30 AND gap <= threshold AND four-fifths ratio >= 0.80"},
+    {"code": "below-threshold",                "description": "n < 30"},
+    {"code": "not-represented",                 "description": "n = 0"},
+    {"code": "gap-exceeded",                    "description": "n adequate but gap > threshold"},
+    {"code": "remediation-pending",             "description": "Gap acknowledged with documented remediation"},
+    {"code": "four-fifths-violation",           "description": "Selection-rate ratio < 0.80; CFPB / DOJ / state-AG referral pathway evaluation REQUIRED"},
+    {"code": "business-necessity-defended",     "description": "Apparent gap supported by documented business-necessity evidence (UGESP §1607.6 framework adapted for credit)"},
+    {"code": "redlining-pattern-flagged",       "description": "Geographic pattern suggests redlining; CFPB Office of Fair Lending referral evaluation REQUIRED"}
+  ],
+  "decision_document_requirements": {
+    "required_when": ["gap-exceeded", "not-represented", "four-fifths-violation", "redlining-pattern-flagged"]
+  },
+  "freshness_windows": {
+    "quarterly_high_volume_products": "P90D",
+    "annual_lower_volume_cohorts": "P365D",
+    "section_1071_annual": "P365D"
+  },
+  "audit_stream_emission_conventions": {
+    "bundle_published_event_kind": "financial_bias_coverage.bundle_published",
+    "gap_detected_event_kind": "financial_bias_coverage.gap_detected",
+    "remediation_committed_event_kind": "financial_bias_coverage.remediation_committed",
+    "redlining_pattern_flagged_event_kind": "financial_bias_coverage.redlining_pattern_flagged",
+    "business_necessity_defended_event_kind": "financial_bias_coverage.business_necessity_defended"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}

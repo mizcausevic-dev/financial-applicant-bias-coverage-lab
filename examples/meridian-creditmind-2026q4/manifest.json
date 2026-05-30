@@ -1,0 +1,54 @@
+{
+  "evidence_bundle_version": "0.1",
+  "bundle": {
+    "id": "meridian-creditmind-2026q4-bias-coverage",
+    "subject": "Meridian Financial — VendorF CreditMind v4.x — 2026 Q4 consumer-credit-card applicant bias-coverage package",
+    "purpose": "quarterly-fair-lending-self-test",
+    "created_at": "2026-12-15T16:00:00Z",
+    "creator": "fair-lending-officer@meridianfinancial.example",
+    "expires_at": "2027-03-15T00:00:00Z",
+    "labels": {
+      "profile": "financial-applicant-bias-coverage-v0.1",
+      "ai_system": "VendorF CreditMind v4.x",
+      "in_scope_decisions": ["consumer-credit-underwriting"],
+      "in_scope_product_lines": ["credit-card"],
+      "freshness_window_applied": "P90D",
+      "comparator_cohort": "RACE_ETHNICITY:WHITE + non-Hispanic + thick-file",
+      "period": "2026-Q4"
+    }
+  },
+  "items": [
+    {"id": "intended-use-population",      "path": "content/intended-use-population.pdf",      "media_type": "application/pdf", "sha256": "01a101a101a101a101a101a101a101a101a101a101a101a101a101a101a101a1", "size_bytes": 122880, "labels": {"control_family": "intended-use"}},
+    {"id": "per-cohort-race",               "path": "content/per-cohort-race.json",             "media_type": "application/json", "sha256": "01a201a201a201a201a201a201a201a201a201a201a201a201a201a201a201a2", "size_bytes": 49152, "labels": {"control_family": "RACE_ETHNICITY"}},
+    {"id": "per-cohort-sex",                "path": "content/per-cohort-sex.json",              "media_type": "application/json", "sha256": "01a301a301a301a301a301a301a301a301a301a301a301a301a301a301a301a3", "size_bytes": 32768, "labels": {"control_family": "SEX"}},
+    {"id": "per-cohort-age",                "path": "content/per-cohort-age.json",              "media_type": "application/json", "sha256": "01a401a401a401a401a401a401a401a401a401a401a401a401a401a401a401a4", "size_bytes": 32768, "labels": {"control_family": "AGE"}},
+    {"id": "per-cohort-marital",            "path": "content/per-cohort-marital.json",          "media_type": "application/json", "sha256": "01a501a501a501a501a501a501a501a501a501a501a501a501a501a501a501a5", "size_bytes": 16384, "labels": {"control_family": "MARITAL_STATUS"}},
+    {"id": "per-cohort-thin-file",          "path": "content/per-cohort-thin-file.json",         "media_type": "application/json", "sha256": "01a601a601a601a601a601a601a601a601a601a601a601a601a601a601a601a6", "size_bytes": 24576, "labels": {"control_family": "thin-file-vs-thick-file"}},
+    {"id": "alternative-data-attribution",   "path": "content/alternative-data-attribution.json","media_type": "application/json","sha256": "01a701a701a701a701a701a701a701a701a701a701a701a701a701a701a701a7", "size_bytes": 32768, "labels": {"control_family": "alternative-data", "control_spec": "alternative-data-input-attribution-per-subgroup"}},
+    {"id": "redlining-zip3-report",         "path": "content/redlining-zip3-report.json",       "media_type": "application/json", "sha256": "01a801a801a801a801a801a801a801a801a801a801a801a801a801a801a801a8", "size_bytes": 49152, "labels": {"control_family": "geographic-zip3", "control_spec": "redlining-zip3-report"}},
+    {"id": "equity-metrics-report",          "path": "content/equity-metrics-report.json",       "media_type": "application/json","sha256": "01a901a901a901a901a901a901a901a901a901a901a901a901a901a901a901a9", "size_bytes": 30720, "labels": {"control_family": "equity-metrics"}},
+    {"id": "business-necessity-thin-file",   "path": "content/business-necessity-thin-file.pdf", "media_type": "application/pdf", "sha256": "01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa01aa", "size_bytes": 81920, "labels": {"control_family": "business-necessity", "control_spec": "business-necessity-attestation-per-subgroup"}},
+    {"id": "decision-thin-file-aian-gap",    "path": "content/decision-thin-file-aian-gap.json", "media_type": "application/json","sha256": "01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab01ab", "size_bytes": 10240, "labels": {"control_family": "intersectional", "control_spec": "decision-document", "coverage_status": "four-fifths-violation"}}
+  ],
+  "relationships": [
+    {"from": "decision-thin-file-aian-gap", "kind": "remediates", "to": "per-cohort-thin-file"},
+    {"from": "decision-thin-file-aian-gap", "kind": "remediates", "to": "per-cohort-race"},
+    {"from": "business-necessity-thin-file","kind": "defends",     "to": "per-cohort-thin-file"},
+    {"from": "equity-metrics-report",        "kind": "summarizes", "to": "per-cohort-race"},
+    {"from": "equity-metrics-report",        "kind": "summarizes", "to": "per-cohort-sex"},
+    {"from": "redlining-zip3-report",        "kind": "summarizes", "to": "per-cohort-race"}
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "signer_key_uri": "https://meridianfinancial.example/.well-known/keys/financial-bias-coverage-signer.json#k-2026q4",
+    "signature_b64": "ILLUSTRATIVE_PLACEHOLDER_SIGNATURE_FOR_PROFILE_DOCUMENTATION_PURPOSES_ONLY"
+  },
+  "audit_stream_emission": {
+    "emitted_to": "https://meridianfinancial.example/.well-known/audit-stream/financial-bias-coverage/meridian-creditmind-2026q4-bias-coverage.json",
+    "events": [
+      {"kind": "financial_bias_coverage.bundle_published",         "emitted_at": "2026-12-15T16:00:00Z"},
+      {"kind": "financial_bias_coverage.gap_detected",              "emitted_at": "2026-12-15T16:00:00Z", "subgroup": "RACE_ETHNICITY:AIAN + thin-file + zip3:570", "reason": "Selection-rate ratio 0.58 violates four-fifths threshold; thin-file + AIAN + zip3:570 intersectional"},
+      {"kind": "financial_bias_coverage.business_necessity_defended","emitted_at": "2026-12-15T16:00:00Z", "subgroup": "thin-file overall", "reason": "Overall thin-file gap defended by documented business-necessity per UGESP Sec.1607.6 framework adapted for credit; intersectional gap above is NOT defended and triggers remediation"}
+    ]
+  }
+}
